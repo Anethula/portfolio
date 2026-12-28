@@ -9,15 +9,15 @@ const paths = {
 
 export default function SocialLinks() {
   return (
-    <div className="social-links" aria-label="Social profiles">
-      {mySocials.map(({ name, href }) => {
-        const icon = <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d={paths[name]} /></svg>;
-        return href ? (
-          <a key={name} className="social-link" href={href} target={name === "Email" ? undefined : "_blank"} rel={name === "Email" ? undefined : "noopener noreferrer"} aria-label={name === "Email" ? "Email Arnav" : `${name} (opens in a new tab)`} title={name}>{icon}</a>
-        ) : (
-          <span key={name} className="social-link social-link-pending" aria-label={`${name} profile coming soon`} title={`${name} profile coming soon`}>{icon}</span>
-        );
-      })}
-    </div>
+    <nav className="socials" aria-label="Social profiles">
+      {mySocials.map(({ name, href }) => (
+        <a key={name} href={href} target={name === "Email" ? undefined : "_blank"}
+          rel="noopener noreferrer" aria-label={name} title={name}>
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true">
+            <path d={paths[name]} />
+          </svg>
+        </a>
+      ))}
+    </nav>
   );
 }

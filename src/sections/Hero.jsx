@@ -1,44 +1,32 @@
-import { Canvas } from "@react-three/fiber";
-import HeroText from "../components/HeroText";
-import ParallaxBackground from "../components/parallaxBackground";
-import { Astronaut } from "../components/Astronaut";
-import { Bounds, Center, Float } from "@react-three/drei";
-import { useReducedMotion } from "motion/react";
-import { Suspense } from "react";
+import { Icon, Plane } from "../components/Icon";
 import SocialLinks from "../components/SocialLinks";
-import Loader from "../components/Loader";
 
-const Hero = () => {
-  const reducedMotion = useReducedMotion();
+export default function Hero() {
   return (
-    <section id="home" onPointerMove={(event) => {
-      if (event.pointerType !== "mouse") return;
-      const rect = event.currentTarget.getBoundingClientRect();
-      event.currentTarget.style.setProperty("--pointer-x", `${event.clientX - rect.left}px`);
-      event.currentTarget.style.setProperty("--pointer-y", `${event.clientY - rect.top}px`);
-    }} className="relative isolate grid min-h-svh items-center overflow-hidden c-space lg:grid-cols-[1.2fr_1fr]">
-      <ParallaxBackground />
-      <div className="hero-copy"><HeroText /><SocialLinks /></div>
-      <figure className="relative z-0 h-[min(45svh,420px)] min-h-[280px] w-full lg:mt-16 lg:h-[65svh] lg:max-h-[680px]" aria-label="Animated toy robot">
-        <Canvas camera={{ position: [0, 0, 5], fov: 45 }} dpr={[1, 2]}>
-          <ambientLight intensity={0.8} />
-          <directionalLight position={[5, 6, 4]} intensity={1.4} />
-          <hemisphereLight intensity={0.6} groundColor="#1a1a1a" />
-          <Suspense fallback={<Loader />}>
-            {/* Fit the actual model bounds whenever the viewing area resizes. */}
-            <Bounds fit clip observe margin={1.25} maxDuration={0}>
-              <Float speed={reducedMotion ? 0 : 1.5} rotationIntensity={reducedMotion ? 0 : 0.15} floatIntensity={reducedMotion ? 0 : 0.2}>
-                <Center>
-                  <Astronaut />
-                </Center>
-              </Float>
-            </Bounds>
-          </Suspense>
-        </Canvas>
-      </figure>
-      <a href="#about" className="explore-link"><span className="scroll-orbit" aria-hidden="true">↓</span> Explore my universe</a>
+    <section className="hero">
+      <div className="intro">
+        <div className="hello">
+          <a className="portrait" href="#about" aria-label="About Arnav Nethula">
+            <img src={`${import.meta.env.BASE_URL}assets/portrait.webp`} alt="Arnav Nethula" width="80" height="80" />
+          </a>
+          <p className="greeting">Hey, I’m</p>
+        </div>
+        <h1><span>Arnav</span> <br /><span>Nethula</span>
+          <svg className="paper-plane" viewBox="0 0 215 106" aria-hidden="true">
+            <path d="M5 94C50 89 93 53 70 42S31 114 173 28" stroke="currentColor"
+              strokeWidth="2" strokeDasharray="6 7" strokeLinecap="round" fill="none" />
+            <g transform="translate(181 25) rotate(-35) scale(1.22)"><Plane /></g>
+          </svg>
+          <svg className="brush" viewBox="0 0 400 26" aria-hidden="true">
+            <path fill="currentColor" d="M0 22C81 1 296-9 400 14L362 11 391 16Q194 0 19 25L45 19Z" />
+          </svg>
+        </h1>
+        <p className="role">Backend &amp; AI Engineer</p>
+        <a className="action" href="#map">
+          <Icon name="map" size={21} /> Explore the map <Icon name="arrow" size={22} />
+        </a>
+      </div>
+      <SocialLinks />
     </section>
   );
-};
-
-export default Hero;
+}

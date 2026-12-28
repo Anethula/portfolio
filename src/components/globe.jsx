@@ -1,5 +1,5 @@
 import createGlobe from "cobe";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "../useMedia";
 import { useEffect, useRef } from "react";
 
 export function Globe() {
@@ -11,15 +11,20 @@ export function Globe() {
   useEffect(() => {
     const canvas = canvasRef.current;
     let width = canvas.offsetWidth;
-    let phi = 6;
+    let phi = 5.95;
     let previousTime = performance.now();
     const observer = new ResizeObserver(() => { width = canvas.offsetWidth; });
     observer.observe(canvas);
+    if (!canvas.getContext("webgl")) {
+      observer.disconnect();
+      canvas.hidden = true;
+      return;
+    }
     const globe = createGlobe(canvas, {
       width: width * 2, height: width * 2, devicePixelRatio: 2,
-      phi, theta: 0.35, dark: 1, diffuse: 0.4, mapSamples: 16000,
-      mapBrightness: 1.2, baseColor: [0.25, 0.38, 0.5],
-      markerColor: [1, 1, 1], glowColor: [0.18, 0.28, 0.4],
+      phi, theta: 0.35, dark: 0, diffuse: 0.4, mapSamples: 16000,
+      mapBrightness: 1, mapBaseBrightness: 0, baseColor: [0.66, 0.8, 0.85],
+      markerColor: [1, 0.2, 0.08], glowColor: [1, 0.98, 0.94],
       // One regional marker: New Jersey / New York metropolitan area.
       markers: [{ location: [40.7128, -74.006], size: 0.075 }],
       onRender: (state) => {

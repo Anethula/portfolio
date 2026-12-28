@@ -30,7 +30,6 @@ export default [
       ...reactHooks.configs.recommended.rules,
       // React 19 no longer runs function-component propTypes checks.
       'react/prop-types': 'off',
-      'react/jsx-no-target-blank': 'off',
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },
@@ -38,7 +37,7 @@ export default [
     },
   },
   {
-    files: ['src/components/Astronaut.jsx', 'src/sections/Hero.jsx'],
+    files: ['src/components/Astronaut.jsx', 'src/components/Robot.jsx'],
     rules: {
       // These are React Three Fiber scene properties, not DOM attributes.
       'react/no-unknown-property': ['error', {

@@ -9,22 +9,20 @@ Title: Toy robot Domowik
 import { useEffect, useRef } from "react";
 import { useGLTF, useAnimations } from "@react-three/drei";
 
-export function Astronaut(props) {
+export function Astronaut({ animate }) {
   const group = useRef();
   const { scene, animations } = useGLTF(`${import.meta.env.BASE_URL}models/toy_robot_domowik.glb`);
   const { actions } = useAnimations(animations, group);
 
   useEffect(() => {
-    const action = animations.length > 0 ? actions[animations[0].name] : null;
+    const action = animate && animations.length > 0 ? actions[animations[0].name] : null;
     action?.reset().play();
     return () => action?.stop();
-  }, [actions, animations]);
+  }, [actions, animations, animate]);
 
   return (
-    <group ref={group} {...props} dispose={null}>
+    <group ref={group} dispose={null}>
       <primitive object={scene} />
     </group>
   );
 }
-
-useGLTF.preload(`${import.meta.env.BASE_URL}models/toy_robot_domowik.glb`);

@@ -10,32 +10,7 @@ export const myProjects = [
     ],
     "href": "",
     "image": `${import.meta.env.BASE_URL}assets/projects/cvm4x.png`,
-    "tags": [
-      {
-        "id": 1,
-        "name": "Python"
-      },
-      {
-        "id": 2,
-        "name": "Flask"
-      },
-      {
-        "id": 3,
-        "name": "OpenCV"
-      },
-      {
-        "id": 4,
-        "name": "YOLOv8"
-      },
-      {
-        "id": 5,
-        "name": "Gemini API"
-      },
-      {
-        "id": 6,
-        "name": "Supabase"
-      }
-    ]
+    "tags": ["Python", "Flask", "OpenCV", "YOLOv8", "Gemini API", "Supabase"]
   },
   {
     "id": 2,
@@ -48,28 +23,7 @@ export const myProjects = [
     ],
     "href": "",
     "image": `${import.meta.env.BASE_URL}assets/projects/raise.png`,
-    "tags": [
-      {
-        "id": 1,
-        "name": "NLP"
-      },
-      {
-        "id": 2,
-        "name": "Hugging Face"
-      },
-      {
-        "id": 3,
-        "name": "BERTopic"
-      },
-      {
-        "id": 4,
-        "name": "DeBERTa"
-      },
-      {
-        "id": 5,
-        "name": "Mistral"
-      }
-    ]
+    "tags": ["NLP", "Hugging Face", "BERTopic", "DeBERTa", "Mistral"]
   },
   {
     "id": 3,
@@ -82,24 +36,7 @@ export const myProjects = [
     ],
     "href": "https://github.com/Sravya-Pogiri/table_shells",
     "image": `${import.meta.env.BASE_URL}assets/projects/tablerag.png`,
-    "tags": [
-      {
-        "id": 1,
-        "name": "RAG"
-      },
-      {
-        "id": 2,
-        "name": "Llama 3.3"
-      },
-      {
-        "id": 3,
-        "name": "Groq API"
-      },
-      {
-        "id": 4,
-        "name": "Pandas"
-      }
-    ]
+    "tags": ["RAG", "Llama 3.3", "Groq API", "Pandas"]
   },
   {
     "id": 4,
@@ -112,24 +49,7 @@ export const myProjects = [
     ],
     "href": "",
     "image": `${import.meta.env.BASE_URL}assets/projects/finwise.png`,
-    "tags": [
-      {
-        "id": 1,
-        "name": "TypeScript"
-      },
-      {
-        "id": 2,
-        "name": "Gemini API"
-      },
-      {
-        "id": 3,
-        "name": "ElevenLabs"
-      },
-      {
-        "id": 4,
-        "name": "HTML / CSS"
-      }
-    ]
+    "tags": ["TypeScript", "Gemini API", "ElevenLabs", "HTML / CSS"]
   },
   {
     "id": 5,
@@ -142,24 +62,7 @@ export const myProjects = [
     ],
     "href": "",
     "image": `${import.meta.env.BASE_URL}assets/projects/MaritimeRiskSecurity.png`,
-    "tags": [
-      {
-        "id": 1,
-        "name": "Python"
-      },
-      {
-        "id": 2,
-        "name": "Pandas"
-      },
-      {
-        "id": 3,
-        "name": "NumPy"
-      },
-      {
-        "id": 4,
-        "name": "Risk analysis"
-      }
-    ]
+    "tags": ["Python", "Pandas", "NumPy", "Risk analysis"]
   },
   {
     "id": 6,
@@ -172,95 +75,94 @@ export const myProjects = [
     ],
     "href": "",
     "image": `${import.meta.env.BASE_URL}assets/projects/CVDamageDetection.png`,
-    "tags": [
-      {
-        "id": 1,
-        "name": "Python"
-      },
-      {
-        "id": 2,
-        "name": "YOLOv8"
-      },
-      {
-        "id": 3,
-        "name": "Computer Vision"
-      }
-    ]
+    "tags": ["Python", "YOLOv8", "Computer Vision"]
   }
 ];
+
+export const email = "arnavnethula@gmail.com";
 
 export const mySocials = [
   { name: "LinkedIn", href: "https://www.linkedin.com/in/arnav-nethula" },
   { name: "GitHub", href: "https://www.github.com/Anethula" },
   { name: "Devpost", href: "https://devpost.com/arnavnethula" },
-  { name: "Email", href: "mailto:arnavnethula@gmail.com" },
+  { name: "Email", href: `mailto:${email}` },
 ];
 
 export const extraExperiences = [
   {
     category: "Agentic AI Developer",
     title: "Rutgers Econ Labs",
-    description: "Agentic Intelligence developer for the Rutgers Economics Labs internal AI initiative team"
+    logo: "rel.jpg",
+    description: "I build AI agents for the internal AI initiative at Rutgers Economics Labs."
   },
   {
     category: "Tech Chair",
     title: "USACS",
-    description: "Tech Chair for the Undergraduate Student Alliance of Computer Scientists leading tech workshops",
+    logo: "usacs.png",
+    description: "I lead technical workshops for the Undergraduate Student Alliance of Computer Scientists.",
   },
   {
     category: "Community",
     title: "AI Squads",
-    description: "Served as a teaching assistant for 200+ students in building projects",
+    logo: "ai.webp",
+    description: "As a teaching assistant, I helped more than 200 students build projects.",
   },
   {
     category: "Tech Chair",
     title: "Rutgers AI Club",
-    description: "Technical lead for the AI club in teaching how to build projects",
+    logo: "raic.jpg",
+    description: "I teach club members how to build their own AI projects.",
   },
   {
     category: "Peer Mentor",
     title: "SEED2S",
-    description: "Supporting students in their career development for data science",
+    logo: "seed2s.png",
+    description: "I mentor students interested in careers in data science.",
   },
   {
     category: "Exam Grader / Proctor",
     title: "Rutgers CS",
-    description: "Exam grader and proctor for the Rutgers CS111 course "
+    logo: "rutgers.svg",
+    description: "I grade and proctor exams for Rutgers CS111."
   }
 ];
 
 export const experiences = [
   {
-    "title": "Software Engineering Intern",
-    "job": "AT&T",
-    "date": "Jun – Aug 2026",
-    "contents": [
-      "Built Jira ticketing automation with REST APIs and custom MCP servers to simplify story creation and routing.",
-      "Developed agentic AI workflows using LLMs and cloud APIs to assess infrastructure and support migration planning.",
-      "Created Snowflake data pipelines and cloud cost models spanning AWS Outposts, Azure, GCP, and other infrastructure sources.",
-      "Developed tables and Snowflake ETL in AWS Outposts to expose infrastructure spend in AWS EC2 and EBS instances"
-    ]
+    title: "Software Engineering Intern",
+    job: "AT&T",
+    date: "Jun – Aug 2026",
+    logo: "att.svg",
+    contents: [
+      ["Automated Jira ticket creation and routing", "with REST APIs and custom MCP servers."],
+      ["Developed agentic AI workflows", "using LLMs and cloud APIs to assess infrastructure and help plan migrations."],
+      ["Created Snowflake pipelines and cloud cost models", "for AWS Outposts, Azure, GCP, and other infrastructure sources."],
+      ["Tracked EC2 and EBS costs", "with Snowflake tables and ETL jobs I built in AWS Outposts."],
+    ],
   },
   {
-    "title": "AI Intern",
-    "job": "NeuralSeek",
-    "date": "Aug – Sep 2025",
-    "contents": [
-      "Built AI agents and natural language workflows with NeuralSeek’s multi-agent orchestration platform.",
-      "Developed serverless integrations using AWS Lambda, API Gateway, and SageMaker to connect AI services with enterprise systems.",
-      "Created retrieval and semantic search pipelines that connected LLMs to enterprise knowledge through embeddings and REST APIs.",
-      "Supported reliable releases with GitHub Actions, automated tests, and CI/CD workflows."
-    ]
+    title: "AI Intern",
+    job: "NeuralSeek",
+    date: "Aug – Sep 2025",
+    logo: "neuralseek.svg",
+    contents: [
+      ["Built AI agents and natural language workflows", "on NeuralSeek’s multi-agent platform."],
+      ["Connected AI services to enterprise systems", "with serverless integrations using AWS Lambda, API Gateway, and SageMaker."],
+      ["Built retrieval and semantic search pipelines", "that used embeddings and REST APIs to connect LLMs to enterprise knowledge."],
+      ["Supported software releases", "with GitHub Actions, automated tests, and CI/CD workflows."],
+    ],
   },
   {
-    "title": "Software Engineering / AI Developer",
-    "job": "IDSWG Oncology Group",
-    "date": "May – Sep 2025",
-    "contents": [
-      "Developed retrieval-augmented document workflows using sentence transformers, Ollama, and Mistral models.",
-      "Built a Streamlit dashboard hosted on AWS EC2 for document summaries and data visualization.",
-      "Refined PostgreSQL schemas and queries to support document retrieval and growing research datasets.",
-      "Contributed to radiology image analysis using PyTorch, convolutional neural networks, and ConvNeXt V2, with Pandas for data preparation."
-    ]
-  }
+    title: "Software Engineering / AI Developer",
+    job: "IDSWG Oncology Group",
+    shortName: "IDSWG",
+    date: "May – Sep 2025",
+    logo: "idswg.png",
+    contents: [
+      ["Developed retrieval-augmented document workflows", "using sentence transformers, Ollama, and Mistral models."],
+      ["Built a Streamlit dashboard", "on AWS EC2 for document summaries and data visualization."],
+      ["Refined PostgreSQL schemas and queries", "to support document retrieval as research datasets grew."],
+      ["Contributed to radiology image analysis", "using PyTorch, convolutional neural networks, and ConvNeXt V2, with Pandas for data preparation."],
+    ],
+  },
 ];

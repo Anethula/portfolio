@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 320" fill="none" stroke="#967036" stroke-opacity=".19">
+  <defs>
+    <path id="coast" d="M198 117C174 113 156 126 158 157S118 178 121 212S90 223 90 250S46 255 42 302Q40 319 12 330"/>
+    <path id="ridge" d="M49 -16C84 4 67 31 98 31S128 48 132 63S164 83 195 76"/>
+  </defs>
+  <use href="#coast"/>
+  <use href="#coast" x="6" y="7"/>
+  <use href="#coast" x="13" y="15"/>
+  <use href="#coast" x="22" y="22"/>
+  <use href="#coast" x="31" y="34"/>
+  <use href="#coast" x="36" y="43"/>
+  <use href="#coast" x="45" y="52"/>
+  <use href="#coast" x="50" y="58"/>
+  <use href="#ridge"/>
+  <use href="#ridge" x="10" y="-9"/>
+  <use href="#ridge" x="16" y="-16"/>
+  <use href="#ridge" x="24" y="-22"/>
+  <use href="#ridge" x="32" y="-30"/>
+</svg>

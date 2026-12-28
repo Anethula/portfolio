@@ -1,0 +1,152 @@
+.experience {
+  --stop-height: clamp(94px, 14svh, 136px);
+  --clearance: max(calc(var(--header) + var(--space)), 16svh);
+  grid-template-columns: minmax(256px, 28%) 1fr;
+  align-items: start;
+}
+
+.career-route {
+  position: sticky;
+  top: var(--clearance);
+  display: grid;
+  grid-auto-rows: var(--stop-height);
+  padding-block: 1em;
+  color: var(--ink);
+  background: #fff7e4 url("./components/contours.svg") no-repeat right center / auto 100%;
+  border-radius: 16px;
+}
+.career-route svg {
+  position: absolute;
+  top: 1em;
+  left: 3%;
+  height: calc(100% - 2em);
+  pointer-events: none;
+}
+.traveler {
+  offset-anchor: 0 0;
+  offset-rotate: 0deg;
+  transition: offset-distance .52s cubic-bezier(.35, 0, .2, 1);
+}
+.career-route button {
+  text-align: left;
+  padding-left: calc(6% + var(--stop-height) * .6);
+  line-height: 1.25;
+}
+.career-route button span {
+  display: inline-block;
+  font: 700 clamp(26px, 2.35vw, 40px)/1.1 var(--script);
+  position: relative;
+}
+.career-route small {
+  display: block;
+  margin-top: .55em;
+  font-size: .86em;
+  font-weight: 550;
+}
+.career-route button:is([aria-current], :hover) { color: #a92f1d; }
+.career-route button:focus-visible { outline-color: var(--red); outline-offset: -4px; }
+.career-route [aria-current] span::after {
+  content: "";
+  position: absolute;
+  inset: 100% -4% auto;
+  height: 6px;
+  border-radius: 50%;
+  border-top: 3px solid #dc4a2c;
+  rotate: -3deg;
+  animation: underline .32s ease-out both;
+}
+.roles { display: grid; gap: calc(1.5 * var(--space)); min-width: 0; }
+.role-entry {
+  scroll-margin-top: var(--clearance);
+  min-height: 40svh;
+  align-content: center;
+  padding: clamp(28px, 3vw, 55px);
+  background: rgb(11 34 50 / 89%);
+  backdrop-filter: none;
+}
+.role-entry header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding-bottom: 1.4em;
+  border-bottom: 1px solid var(--divider);
+}
+.role-entry h2 { font-size: clamp(34px, 3.65vw, 64px); text-wrap: balance; }
+.role-entry h2 + p {
+  margin-top: .35em;
+  color: var(--paper);
+  font-size: 1.15em;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.role-entry .notes { color: #dce6eb; text-wrap: pretty; }
+.role-entry .notes li { margin-top: 1.1em; }
+.role-entry strong { color: var(--paper); font-weight: 670; }
+.employer-logo {
+  width: clamp(125px, 12vw, 180px);
+  height: clamp(70px, 6.5vw, 100px);
+  object-fit: contain;
+  padding: 12px;
+  background: white;
+  border-radius: 10px;
+  flex: none;
+}
+/* IDSWG supplies a square image with generous transparent margins. */
+.employer-logo[src$="idswg.png"] { object-fit: cover; }
+@supports (animation-timeline: view()) {
+  .role-entry:not(:first-child) .notes {
+    animation: open-letter linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 36%;
+  }
+  @keyframes open-letter {
+    from { transform: translateY(14px); opacity: .72; }
+    to { transform: none; opacity: 1; }
+  }
+}
+
+@media (max-width: 800px), (max-height: 490px) {
+  .experience {
+    grid-template-columns: minmax(0, 1fr);
+    --clearance: max(calc(var(--header) + 92px), 16svh);
+  }
+  .career-route {
+    z-index: 1;
+    top: var(--header);
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    grid-auto-rows: 46px;
+    padding-block: 24px 0;
+  }
+  .career-route button { padding: 0; text-align: center; }
+  .career-route button span { font-size: clamp(20px, 5.4vw, 26px); }
+  .career-route small, .career-route svg { display: none; }
+  .career-route::before, .career-route::after {
+    content: "";
+    position: absolute;
+    top: 18px;
+    pointer-events: none;
+  }
+  .career-route::before {
+    inset-inline: calc(var(--leg) / 2);
+    border-top: 1.5px dashed currentColor;
+  }
+  .career-route::after {
+    width: 30px;
+    height: 30px;
+    left: var(--stop);
+    translate: -50% -50%;
+    rotate: 26deg;
+    background: url("/plane.svg") center / contain no-repeat;
+    transition: left .4s ease-out;
+  }
+  .role-entry { padding: var(--inset); }
+}
+@media (max-width: 580px) {
+  .role-entry header { align-items: start; gap: .5em; }
+  .role-entry h2 { font-size: clamp(28px, 7.5vw, 36px); }
+  .role-entry h2 + p { font-size: 1em; }
+  .employer-logo { width: 28%; height: 55px; padding: 6px; }
+  .role-entry .notes li { padding-left: .12em; }
+}

@@ -1,76 +1,41 @@
-import { useState } from "react";
-import { motion } from "motion/react";
-function Navigation() {
+import { useRef, useState } from "react";
+import { destinations } from "../destinations";
+import { Icon } from "../components/Icon";
+
+export default function Navbar({ route }) {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
+
+  function dismiss(event) {
+    if (event.key === "Escape" && open) {
+      setOpen(false);
+      toggle.current.focus();
+    }
+  }
+
   return (
-    <ul className="nav-ul">
-      <li className="nav-li">
-        <a className="nav-link" href="#home">
-          Home
-        </a>
-      </li>
-      <li className="nav-li">
-        <a className="nav-link" href="#about">
-          About
-        </a>
-      </li>
-      <li className="nav-li">
-        <a className="nav-link" href="#work">
-          Work
-        </a>
-      </li>
-      <li className="nav-li"><a className="nav-link" href="#extra-experiences">Beyond</a></li>
-      <li className="nav-li">
-        <a className="nav-link" href="#contact">
-          Contact
-        </a>
-      </li>
-    </ul>
+    <header className="masthead" onKeyDown={dismiss}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}>
+      <a className="signature" href="#home" aria-label="Arnav Nethula, home">
+        AN
+        <svg viewBox="0 0 78 13" aria-hidden="true">
+          <path fill="currentColor" d="M0 11Q25 0 77 2 30 5 12 11L27 6Z" />
+        </svg>
+      </a>
+      <button className="menu-toggle" ref={toggle} aria-controls="sections" aria-expanded={open}
+        aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => setOpen(!open)}>
+        <Icon name={open ? "close" : "menu"} size={25} />
+      </button>
+      <nav id="sections" aria-label="Portfolio" data-open={open} onClick={() => setOpen(false)}>
+        {destinations.map(({ id, label }, i) => (
+          <a key={id} href={`#${id}`} aria-current={!route.map && route.index === i ? "page" : undefined}>
+            {id === "contact" && <Icon name="email" size={18} />}
+            {label}
+          </a>
+        ))}
+      </nav>
+    </header>
   );
 }
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <div className="fixed inset-x-0 top-0 z-50 w-full backdrop-blur-lg bg-primary/40">
-      <div className="mx-auto c-space max-w-7xl">
-        <div className="flex items-center justify-between py-2 sm:py-0">
-          <a
-            href="#home"
-            className="text-xl font-bold transition-colors text-neutral-400 hover:text-white"
-          >
-            Arnav Nethula
-          </a>
-          <button
-            aria-label="Toggle navigation"
-            aria-expanded={isOpen}
-            onClick={() => setIsOpen(!isOpen)}
-            className="flex cursor-pointer text-neutral-400 hover:text-white focus:outline-none sm:hidden"
-          >
-            <img
-              src={isOpen ? `${import.meta.env.BASE_URL}assets/close.svg` : `${import.meta.env.BASE_URL}assets/menu.svg`}
-              className="w-6 h-6"
-              alt="toggle"
-            />
-          </button>
-          <nav className="hidden sm:flex">
-            <Navigation />
-          </nav>
-        </div>
-      </div>
-      {isOpen && (
-        <motion.div
-          className="block overflow-hidden text-center sm:hidden"
-          initial={{ opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          style={{ maxHeight: "100vh" }}
-          transition={{ duration: 1 }}
-        >
-          <nav className="pb-5" onClick={() => setIsOpen(false)}>
-            <Navigation />
-          </nav>
-        </motion.div>
-      )}
-    </div>
-  );
-};
-
-export default Navbar;
